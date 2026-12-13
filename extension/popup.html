@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>claude-no-block</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section class="bar">
+    <p id="access" role="status"></p>
+    <button id="check" type="button">Проверить IP</button>
+    <button id="options" type="button">Настроить домены</button>
+  </section>
+  <section class="bar">
+    <label><input id="enabled" type="checkbox"> Мониторинг запросов</label>
+    <span id="summary"></span>
+  </section>
+  <section id="monitor" hidden>
+    <div class="bar">
+      <label><input id="grouped" type="checkbox" checked> группировать поддомены</label>
+      <label><input id="third-party" type="checkbox"> только сторонние</label>
+    </div>
+    <table><tbody id="rows"></tbody></table>
+    <p id="empty">Пока ничего. Обновите страницу, чтобы увидеть запросы с начала загрузки.</p>
+    <div class="bar">
+      <button id="reset" type="button">Сброс</button>
+      <button id="copy" type="button">Копировать CSV</button>
+    </div>
+  </section>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

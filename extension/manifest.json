@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "claude-no-block",
+  "version": "1.2.3",
+  "description": "Блокирует запросы к доменам Claude, Anthropic и добавленным вручную, пока не подтверждено, что текущий IP не из РФ",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms", "declarativeNetRequest", "scripting", "storage", "webNavigation", "webRequest"],
+  "host_permissions": [
+    "*://*.claude.ai/*",
+    "*://*.claude.com/*",
+    "*://*.anthropic.com/*",
+    "*://*.claudeusercontent.com/*",
+    "*://*.claude.site/*",
+    "*://*.clau.de/*",
+    "*://*.claudemcpcontent.com/*",
+    "https://ipv4.whatismyip.akamai.com/*",
+    "https://ipv6.whatismyip.akamai.com/*",
+    "https://ipv4.nsupdate.info/*",
+    "https://ipv6.nsupdate.info/*",
+    "https://api.country.is/*",
+    "https://ipwho.is/*",
+    "https://ipinfo.io/*"
+  ],
+  "optional_host_permissions": ["*://*/*", "ws://*/*", "wss://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "claude-no-block", "default_popup": "popup.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ip-services", "enabled": true, "path": "rules.json" }]
+  }
+}

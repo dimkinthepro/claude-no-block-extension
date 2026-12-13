@@ -1,0 +1,28 @@
+[
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "connection",
+          "operation": "set",
+          "value": "close"
+        }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "ipv4.whatismyip.akamai.com",
+        "ipv6.whatismyip.akamai.com",
+        "ipv4.nsupdate.info",
+        "ipv6.nsupdate.info"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]
